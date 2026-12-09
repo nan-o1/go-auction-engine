@@ -7,7 +7,15 @@ import (
 )
 
 func main() {
+	saldos := []auction.Currency{1000, -100, 0, -500}
 	fmt.Println("Go Auction Engine starting...")
-	player := auction.NewPlayer(1, "John Doe", 1000)
-	fmt.Printf("Player created: %+v\n", player)
+	for i, saldo := range saldos {
+		player, err := auction.NewPlayer(auction.PlayerID(i), "Pedro", saldo)
+		if err != nil {
+			fmt.Println(err)
+		} else {
+			fmt.Printf("Player created: %+v\n", player)
+		}
+	}
+
 }
